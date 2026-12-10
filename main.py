@@ -187,8 +187,6 @@ def snap_to_scale(frequency, pitch_classes):
 
 
 def put_text(frame, text, org, scale=0.5, color=WHITE, thickness=1):
-    cv2.putText(frame, text, org, FONT, scale, (0, 0, 0),
-                thickness + 2, cv2.LINE_AA)
     cv2.putText(frame, text, org, FONT, scale, color,
                 thickness, cv2.LINE_AA)
 
