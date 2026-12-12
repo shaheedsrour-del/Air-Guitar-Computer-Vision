@@ -1,0 +1,110 @@
+:root {
+  --ink: #101215;
+  --graphite: #1b1f24;
+  --steel: #cdd2d7;
+  --mist: #8b929a;
+  --signal: #6ee682;
+  --alert: #ff9a8a;
+  --line: rgba(205, 210, 215, 0.22);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--ink);
+  color: var(--steel);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage { position: fixed; inset: 0; display: block; touch-action: none; }
+
+/* The camera feed is drawn onto the canvas, so the video element stays invisible. */
+#cam { position: fixed; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+
+/* ---------- intro ---------- */
+#intro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--ink);
+  overflow-y: auto;
+}
+#intro[hidden] { display: none; }
+
+.card { width: min(100%, 560px); margin: auto; }
+
+#introString { display: block; width: 100%; height: 44px; margin-bottom: 14px; cursor: pointer; }
+
+h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; color: #eef1f3; }
+.lead { margin: 8px 0 0; font-size: 1.1rem; color: var(--steel); }
+
+.steps { margin: 20px 0 0; padding-left: 1.3em; color: var(--steel); }
+.steps li { margin: 0 0 8px; padding-left: 4px; }
+.steps li::marker { color: var(--mist); }
+
+.primary {
+  margin-top: 18px;
+  min-height: 52px;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--steel);
+  color: var(--ink);
+  font: 600 1.05rem system-ui, sans-serif;
+}
+.primary:active { transform: scale(0.98); }
+.primary:disabled { opacity: 0.6; }
+
+.note { margin: 14px 0 0; font-size: 0.86rem; color: var(--mist); max-width: 46ch; }
+
+#error { margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--alert); border-radius: 10px; color: var(--alert); font-size: 0.95rem; }
+#error[hidden] { display: none; }
+
+/* Short landscape phones: two columns so everything fits without scrolling. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .card { width: min(100%, 880px); display: grid; grid-template-columns: 1fr 1.2fr; gap: 0 32px; align-items: center; }
+  h1 { font-size: 2.2rem; }
+  .steps { margin-top: 0; font-size: 0.95rem; }
+  .steps li { margin-bottom: 6px; }
+  .primary { margin-top: 12px; min-height: 46px; }
+  .note { margin-top: 10px; font-size: 0.8rem; }
+}
+
+/* ---------- controls ---------- */
+#controls {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+#controls[hidden] { display: none; }
+
+#controls button {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(16, 18, 21, 0.66);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--steel);
+  font: 500 0.9rem system-ui, sans-serif;
+}
+#controls button:active { transform: scale(0.97); }
+#controls button[aria-pressed="true"] { border-color: var(--steel); }
+#controls button[hidden] { display: none; }
+
+button:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }

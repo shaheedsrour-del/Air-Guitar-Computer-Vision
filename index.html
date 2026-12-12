@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Air Guitar</title>
+  <meta name="description" content="Play guitar strings in the air with your hands. Uses your phone camera.">
+  <meta name="theme-color" content="#101215">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <video id="cam" playsinline muted autoplay></video>
+
+  <main id="intro">
+    <section class="card">
+      <div class="head">
+        <canvas id="introString" aria-hidden="true"></canvas>
+        <h1>Air Guitar</h1>
+        <p class="lead">Play strings in the air with your hands.</p>
+      </div>
+      <div class="body">
+        <ol class="steps">
+          <li>Pinch your thumb and index finger together on both hands.</li>
+          <li>Pull your hands apart, then let go to lock a string. Longer strings sound lower.</li>
+          <li>Swipe a finger across the string to play it.</li>
+        </ol>
+        <p id="error" role="alert" hidden></p>
+        <button id="startBtn" class="primary" type="button">Start playing</button>
+        <p class="note">Prop your phone up sideways and stand back so both hands are in view. The camera video stays on your phone and is never uploaded.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav id="controls" hidden aria-label="Controls">
+    <button id="clearBtn" type="button">Clear</button>
+    <button id="scaleBtn" type="button">Scale</button>
+    <button id="skeletonBtn" type="button" aria-pressed="true">Skeleton</button>
+    <button id="photoBtn" type="button">Photo</button>
+    <button id="fullscreenBtn" type="button">Fullscreen</button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
