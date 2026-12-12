@@ -5,3 +5,7 @@ __pycache__/
 .idea/
 .vscode/
 .DS_Store
+
+# Air Guitar generated files
+hand_landmarker.task
+air_guitar_*.png
