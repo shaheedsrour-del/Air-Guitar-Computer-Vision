@@ -1,41 +1,60 @@
-# Air Guitar (phone web app)
+# 🎸 Air Guitar – Computer Vision Project
 
-Play guitar strings in the air with your hands, using your phone camera.
-Hand tracking runs on the device (MediaPipe), so no video is ever uploaded.
-Everything is included in this folder, including the hand model, and it works offline after the first visit.
+A virtual guitar controlled by hand gestures using Python and Computer Vision.
 
-## Put it online so people can try it (free, about 2 minutes)
+## 💡 About the Project
 
-The camera only works on https pages, so the folder has to be hosted.
+Air Guitar is a project that allows users to play a virtual guitar using their hands in front of a webcam, without needing a physical instrument.
 
-**Netlify Drop (easiest):** open https://shaheed-airguitar.netlify.app/ and drag this whole folder onto the page.
-You get an https link right away. Send that link to anyone.
+The project uses hand tracking to detect gestures and generate musical notes in real time.
 
-**GitHub Pages / Cloudflare Pages:** upload the folder contents to a repository and turn on Pages. Keep the folder structure as it is.
+## 🛠️ Technologies Used
 
-## Using it on a phone
+- Python
+- MediaPipe – Hand Tracking
+- OpenCV – Real-Time Video Processing
+- Pygame – Sound Generation and Playback
+- NumPy
 
-1. Open the link in Chrome on Android (Safari on iPhone also works).
-2. Tap Start playing and allow the camera.
-3. Prop the phone up sideways and stand back so both hands are in view.
-4. Pinch thumb and index on both hands, pull apart, let go to lock a string. Swipe a finger across it to play.
+## ✨ Features
 
-To install it like an app: Chrome menu, then Add to Home screen (or Install app).
+- Real-time hand tracking.
+- Create virtual guitar strings using hand gestures.
+- Detect plucking gestures.
+- Generate musical notes.
+- Interactive webcam interface.
 
-## Buttons
+## ⚙️ Installation
 
-Clear, Scale (cycles A minor pentatonic, A major pentatonic, A natural minor, free), Skeleton, Photo, Fullscreen.
+Clone the repository:
 
-## Test on your laptop
+```bash
+git clone YOUR_REPOSITORY_URL
+cd Air-Guitar-Computer-Vision
+```
 
-    python -m http.server 8000
+Install dependencies:
 
-Then open http://localhost:8000 in Chrome. The camera works on localhost without https.
+```bash
+pip install -r requirements.txt
+```
 
-## Files
+## ▶️ Run the Project
 
-- `index.html`, `style.css`, `app.js`: the interface, camera, sound output and drawing
-- `engine.js`: string and gesture logic and the plucked-string sound
-- `vendor/`: MediaPipe Tasks Vision (Apache 2.0, license included)
-- `models/hand_landmarker.bin`: Google's hand landmark model (the official hand_landmarker.task file)
-- `sw.js`, `manifest.webmanifest`, `icons/`: offline and install support
+```bash
+python main.py
+```
+
+## 🎮 Controls
+
+- `Q` – Quit
+- `C` – Clear strings
+- `U` – Undo last string
+- `S` – Toggle scale snapping
+
+## 🚀 Future Improvements
+
+- Improve hand tracking accuracy.
+- Add more musical scales.
+- Improve sound quality.
+- Add more interactive features.
